@@ -6,8 +6,8 @@ import matplotlib.pyplot as plt
 
 
 def main():
-    # Usage: Insertion Sort, Bubble Sort
-    test = "Insertion Sort"
+    # Usage: Insertion Sort, Bubble Sort, Merge Sort
+    test = "Merge Sort"
     # set initial test array. i.e. this will test n=10, n=100, n=1000, ...
     runs = []
     max_n = 1000
@@ -28,6 +28,11 @@ def main():
                 raw_times.append(insertion_sort(arr))
             if test == "Bubble Sort":
                 raw_times.append(bubble_sort(arr))
+            if test == "Merge Sort":
+                start = time.perf_counter_ns()
+                merge_sort(arr)
+                end = time.perf_counter_ns()
+                raw_times.append((end - start) / 1e6)
         times.append(statistics.mean(raw_times))
 
     fig, ax = plt.subplots()
@@ -76,6 +81,28 @@ def bubble_sort(array):
     end = time.perf_counter_ns()
     elapsed_ms = (end - start) / 1e6
     return elapsed_ms
+
+
+def merge_sort(array):
+    if len(array) <= 1:
+        return array[:]
+    mid = len(array) // 2
+    left = merge_sort(array[:mid])
+    right = merge_sort(array[mid:])
+    i = j = 0
+    out = []
+
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            out.append(left[i])
+            i += 1
+        else:
+            out.append(right[j])
+            j += 1
+    out.extend(left[i:])
+    out.extend(right[j:])
+
+    return out
 
 
 main()
