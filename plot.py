@@ -26,6 +26,8 @@ def main():
             random.shuffle(arr)
             if test == "Insertion Sort":
                 raw_times.append(insertion_sort(arr))
+            if test == "Bubble Sort":
+                raw_times.append(bubble_sort(arr))
         times.append(statistics.mean(raw_times))
 
     fig, ax = plt.subplots()
@@ -53,6 +55,26 @@ def insertion_sort(array):
     # end time
     end = time.perf_counter_ns()
     elapsed_ms = (end - start) / 1e6  # convert to ms
+    return elapsed_ms
+
+
+def bubble_sort(array):
+    n = len(array)
+    # Start time
+    start = time.perf_counter_ns()
+
+    # Bubble sort algorithm
+    for i in range(1, n):
+        swapped = False
+        for j in range(0, n - i - 1):
+            if array[j] > array[j + 1]:
+                array[j], array[j + 1] = array[j + 1], array[j]
+                swapped = True
+        if not swapped:
+            break
+
+    end = time.perf_counter_ns()
+    elapsed_ms = (end - start) / 1e6
     return elapsed_ms
 
 
