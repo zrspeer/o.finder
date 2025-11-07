@@ -1,9 +1,59 @@
+import random
+import statistics
+import time
+
 import matplotlib.pyplot as plt
-import numpy as np
 
-x = np.linspace(0, 2 * np.pi, 200)
-y = np.sin(x)
 
-fig, ax = plt.subplots()
-ax.plot(x, y)
-plt.show()
+def main():
+    # Usage: Insertion Sort, Bubble Sort
+    test = "Insertion Sort"
+    # set initial test array. i.e. this will test n=10, n=100, n=1000, ...
+    runs = []
+    max_n = 1000
+    while max_n != 0:
+        runs.insert(0, max_n)
+        max_n = max_n - 10
+    # Function start
+    no_means = 5  # how many times to run each sort per array item for a good average
+    times = []
+
+    for r in range(len(runs)):
+        raw_times = []
+        for m in range(no_means):
+            a = list(range(runs[r]))
+            arr = a[:]
+            random.shuffle(arr)
+            if test == "Insertion Sort":
+                raw_times.append(insertion_sort(arr))
+        times.append(statistics.mean(raw_times))
+
+    fig, ax = plt.subplots()
+    ax.plot(runs, times)
+    ax.set_xlabel("n")
+    ax.set_ylabel("Time (ms)")
+    ax.set_title(f"{test} Runtime vs Input Size")
+    plt.show()
+
+
+def insertion_sort(array):
+    n = len(array)
+    # Start time
+    start = time.perf_counter_ns()
+
+    # Insertion sort algorithm
+    for i in range(1, n):
+        key = array[i]
+        j = i - 1
+        while j >= 0 and array[j] > key:
+            array[j + 1] = array[j]
+            j -= 1
+        array[j + 1] = key
+
+    # end time
+    end = time.perf_counter_ns()
+    elapsed_ms = (end - start) / 1e6  # convert to ms
+    return elapsed_ms
+
+
+main()
