@@ -6,8 +6,8 @@ import matplotlib.pyplot as plt
 
 
 def main():
-    # Usage: Insertion Sort, Bubble Sort, Merge Sort
-    test = "Merge Sort"
+    # Usage: Insertion Sort, Bubble Sort, Merge Sort, Binary Search
+    test = "Insertion Sort"
     # set initial test array. i.e. this will test n=10, n=100, n=1000, ...
     runs = []
     max_n = 1000
@@ -33,6 +33,9 @@ def main():
                 merge_sort(arr)
                 end = time.perf_counter_ns()
                 raw_times.append((end - start) / 1e6)
+            if test == "Binary Search":
+                num = random.randint(0, a[-1])
+                raw_times.append(binary_search(num, a))
         times.append(statistics.mean(raw_times))
 
     fig, ax = plt.subplots()
@@ -103,6 +106,27 @@ def merge_sort(array):
     out.extend(right[j:])
 
     return out
+
+
+def binary_search(number, array):
+    low = 0
+    high = len(array) - 1
+
+    start = time.perf_counter_ns()
+
+    while low <= high:
+        mid = (low + high) // 2
+        guess = array[mid]
+        if guess == number:
+            break
+        elif guess > number:
+            high = mid - 1
+        else:
+            low = mid + 1
+
+    end = time.perf_counter_ns()
+    elapsed_ms = (end - start) / 1e6  # convert to ms
+    return elapsed_ms
 
 
 main()
